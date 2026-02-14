@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Will You Be My Valentine? 💖</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body data-theme="light">
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle">🌙 Dark Mode</button>
+
+    <!-- Custom Cursor (Desktop Only) -->
+    <div id="customCursor"></div>
+    <div id="sparkleContainer"></div>
+
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">Date saved 💘</div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <h1>Will you be my Valentine?</h1>
+      <p>I have a tiny question… and a lot of feelings.</p>
+      <div class="button-container" id="buttonContainer">
+        <button class="btn btn-yes" id="yesBtn">YES 😊</button>
+        <button class="btn btn-no" id="noBtn">NO 🥲</button>
+      </div>
+    </section>
+
+    <!-- Modal for YES response -->
+    <div class="modal-overlay" id="modalYes">
+      <div
+        class="modal-content fancy-modal"
+        style="
+          max-width: 650px;
+          background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.95),
+            rgba(255, 240, 245, 0.95)
+          );
+          border: 3px solid transparent;
+          background-clip: padding-box;
+          position: relative;
+        "
+      >
+        <div
+          style="
+            position: absolute;
+            inset: 0;
+            border-radius: 30px;
+            padding: 3px;
+            background: linear-gradient(135deg, #ec4899, #a855f7, #ec4899);
+            -webkit-mask:
+              linear-gradient(#fff 0 0) content-box,
+              linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            z-index: -1;
+          "
+        ></div>
+
+        <div
+          style="
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            animation: bounce 1s ease-in-out infinite;
+          "
+        >
+          🎉✨🎊
+        </div>
+        <h2
+          style="
+            font-size: 3rem;
+            margin-bottom: 0.8rem;
+            background: linear-gradient(135deg, #ec4899, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+          "
+        >
+          Good choice baby
+        </h2>
+        <p
+          style="
+            font-size: 1.2rem;
+            color: #6b7280;
+            margin-bottom: 1.8rem;
+            line-height: 1.6;
+            font-weight: 500;
+          "
+        >
+          You just unlocked unlimited hugs, kisses, and cuddles
+        </p>
+
+        <!-- Cute Tenor GIF Stickers -->
+        <div
+          style="
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1.8rem;
+          "
+        >
+          <div
+            class="cute-sticker-card"
+            style="
+              width: 190px;
+              height: 190px;
+              padding: 0.8rem;
+              box-shadow: 0 10px 30px rgba(236, 72, 153, 0.3);
+            "
+          >
+            <div
+              class="tenor-gif-embed"
+              data-postid="12746691280645153574"
+              data-share-method="host"
+              data-aspect-ratio="1"
+              data-width="100%"
+            >
+              <a
+                href="https://tenor.com/view/munch-face-gif-12746691280645153574"
+                >Munch Face Sticker</a
+              >
+              from
+              <a href="https://tenor.com/search/munch+face-stickers"
+                >Munch Face Stickers</a
+              >
+            </div>
+          </div>
+          <div
+            class="cute-sticker-card"
+            style="
+              width: 190px;
+              height: 190px;
+              padding: 0.8rem;
+              box-shadow: 0 10px 30px rgba(168, 85, 247, 0.3);
+            "
+          >
+            <div
+              class="tenor-gif-embed"
+              data-postid="17223160"
+              data-share-method="host"
+              data-aspect-ratio="1"
+              data-width="100%"
+            >
+              <a
+                href="https://tenor.com/view/love-couple-hearts-cute-rub-gif-17223160"
+                >Love Couple Sticker</a
+              >
+              from
+              <a href="https://tenor.com/search/love-stickers">Love Stickers</a>
+            </div>
+          </div>
+        </div>
+
+        <p
+          style="
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, #ec4899, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            margin-bottom: 1.8rem;
+            line-height: 1.3;
+          "
+        >
+          Now you're stuck with me forever ∞ 💕
+        </p>
+
+        <p
+          style="
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 1rem;
+            font-weight: 500;
+          "
+        >
+          Wait... do you want to change your mind? 🤔👋
+        </p>
+        <button
+          class="modal-btn"
+          id="changeMindbtn"
+          style="
+            margin-top: 0.5rem;
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            font-size: 1.1rem;
+            padding: 1rem 2.5rem;
+          "
+        >
+          Actually... No 😈
+        </button>
+        <button
+          class="modal-btn modal-btn-secondary"
+          id="continueBtn"
+          style="margin-top: 1rem; font-size: 1.1rem; padding: 1rem 2.5rem"
+        >
+          Let's continue! 💕✨
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal for "No take-backs" -->
+    <div class="modal-overlay" id="modalNoTakebacks">
+      <div
+        class="modal-content fancy-modal"
+        style="
+          max-width: 600px;
+          background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.95),
+            rgba(243, 232, 255, 0.95)
+          );
+          border: 3px solid transparent;
+          background-clip: padding-box;
+        "
+      >
+        <div
+          style="
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: bounce 0.8s ease-in-out infinite;
+          "
+        >
+          😈✨💕
+        </div>
+
+        <!-- Cute playful GIF -->
+        <div style="margin-bottom: 1.5rem">
+          <img
+            src="https://i.pinimg.com/originals/48/23/23/482323c6c8962bc6ff13e63946fbf86a.gif"
+            alt="Cute playful cats"
+            style="
+              width: 220px;
+              height: 220px;
+              border-radius: 20px;
+              box-shadow: 0 15px 40px rgba(236, 72, 153, 0.4);
+              border: 3px solid rgba(236, 72, 153, 0.3);
+            "
+            onerror="
+              this.src =
+                'https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExNGxkZjJ5YzFiOGp5dW9vZGVob3Z4eHFxdXhtM2lzbnBvZWF5b3I5bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif'
+            "
+          />
+        </div>
+
+        <h2
+          style="
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ec4899, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+          "
+        >
+          Haww! Nice try baby
+        </h2>
+        <p
+          style="
+            font-size: 1.3rem;
+            margin: 1rem 0;
+            font-weight: 700;
+            color: #374151;
+          "
+        >
+          ⏰ Too late now! You already said YES 💖
+        </p>
+        <p
+          style="
+            font-size: 1.15rem;
+            color: #6b7280;
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+            font-weight: 500;
+          "
+        >
+          🔒 No take-backs allowed... You're stuck with me forever 😘
+        </p>
+        <p
+          style="
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+          "
+        >
+          (And deep down, you love it 💕✨)
+        </p>
+        <button
+          class="modal-btn"
+          id="backToFunBtn"
+          style="
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            font-size: 1.1rem;
+            padding: 1rem 2rem;
+          "
+        >
+          Okay fine, you got me 😊 Let's continue! 💕
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal for Gift -->
+    <div class="modal-overlay" id="modalGift">
+      <div
+        class="modal-content fancy-modal"
+        style="
+          max-width: 700px;
+          max-height: 90vh;
+          overflow-y: auto;
+          background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.95),
+            rgba(255, 251, 235, 0.95)
+          );
+          border: 3px solid transparent;
+          background-clip: padding-box;
+          position: relative;
+        "
+      >
+        <!-- Close Icon -->
+        <button
+          onclick="closeModal('modalGift')"
+          style="
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(236, 72, 153, 0.1);
+            border: 2px solid var(--primary-pink);
+            color: var(--primary-pink);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+          "
+          onmouseover="
+            this.style.background = 'var(--primary-pink)';
+            this.style.color = 'white';
+          "
+          onmouseout="
+            this.style.background = 'rgba(236, 72, 153, 0.1)';
+            this.style.color = 'var(--primary-pink)';
+          "
+        >
+          ✕
+        </button>
+
+        <div
+          style="
+            font-size: 3.5rem;
+            margin-bottom: 0.8rem;
+            animation: bounce 1s ease-in-out infinite;
+          "
+        >
+          🎁✨💝
+        </div>
+        <h2
+          style="
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #f59e0b, #ec4899, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+          "
+        >
+          Your Special Gift 🎁💕
+        </h2>
+        <p
+          style="
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+            font-weight: 500;
+          "
+        >
+          🌟 Made with love, just for you ✨
+        </p>
+
+        <!-- Video Gift -->
+        <div id="giftVideo" style="margin: 1.5rem 0">
+          <video
+            controls
+            style="
+              width: 100%;
+              max-height: 60vh;
+              border-radius: 20px;
+              box-shadow: 0 20px 50px rgba(236, 72, 153, 0.3);
+              border: 3px solid rgba(236, 72, 153, 0.2);
+              object-fit: contain;
+              background: #000;
+            "
+          >
+            <source src="together_forever.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <p
+            style="
+              text-align: center;
+              margin-top: 1.2rem;
+              color: #6b7280;
+              font-style: italic;
+              font-size: 1.05rem;
+              font-weight: 500;
+            "
+          >
+            💕 A little something special, made with love for you ✨
+          </p>
+        </div>
+
+        <button
+          class="modal-btn"
+          style="
+            margin-top: 1.5rem;
+            background: linear-gradient(135deg, #f59e0b, #ec4899);
+            font-size: 1.1rem;
+            padding: 1rem 2rem;
+          "
+          onclick="closeModal('modalGift')"
+        >
+          Close 💖
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal for Secret Surprise -->
+    <div class="modal-overlay" id="modalSecretSurprise">
+      <div
+        class="modal-content fancy-modal"
+        style="
+          max-width: 550px;
+          max-height: 90vh;
+          overflow-y: auto;
+          background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.95),
+            rgba(254, 242, 242, 0.95)
+          );
+          border: 3px solid transparent;
+          background-clip: padding-box;
+          position: relative;
+        "
+      >
+        <!-- Close Icon -->
+        <button
+          onclick="closeModal('modalSecretSurprise')"
+          style="
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(236, 72, 153, 0.1);
+            border: 2px solid var(--primary-pink);
+            color: var(--primary-pink);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+          "
+          onmouseover="
+            this.style.background = 'var(--primary-pink)';
+            this.style.color = 'white';
+          "
+          onmouseout="
+            this.style.background = 'rgba(236, 72, 153, 0.1)';
+            this.style.color = 'var(--primary-pink)';
+          "
+        >
+          ✕
+        </button>
+
+        <div
+          style="
+            font-size: 3.5rem;
+            margin-bottom: 0.8rem;
+            animation: pulse 2s ease-in-out infinite;
+          "
+        >
+          💖✨🎁
+        </div>
+        <h2
+          style="
+            font-size: 2.4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ec4899, #f43f5e, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+          "
+        >
+          You are my favorite 💕
+        </h2>
+        <p
+          style="
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            line-height: 1.6;
+          "
+        >
+          ✨ You've made me the happiest person alive 🌟
+        </p>
+
+        <!-- Cute Bubu Dudu GIF -->
+        <div style="margin: 1.5rem 0; display: flex; justify-content: center">
+          <div
+            class="cute-sticker-card"
+            style="
+              width: 200px;
+              height: 200px;
+              padding: 0.8rem;
+              box-shadow: 0 20px 50px rgba(236, 72, 153, 0.4);
+              border: 3px solid rgba(244, 63, 94, 0.3);
+            "
+          >
+            <div
+              class="tenor-gif-embed"
+              data-postid="16518562412394508022"
+              data-share-method="host"
+              data-aspect-ratio="1"
+              data-width="100%"
+            >
+              <a
+                href="https://tenor.com/view/bubu-dudu-kisses-in-love-couple-excited-gif-16518562412394508022"
+                >Bubu Dudu Kisses GIF</a
+              >
+              from
+              <a href="https://tenor.com/search/bubu+dudu-gifs"
+                >Bubu Dudu GIFs</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Coupon -->
+        <div
+          class="coupon"
+          style="
+            background: linear-gradient(
+              135deg,
+              rgba(236, 72, 153, 0.1),
+              rgba(244, 63, 94, 0.1)
+            );
+            border: 3px solid rgba(236, 72, 153, 0.3);
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.2);
+            padding: 1.5rem;
+          "
+        >
+          <h3
+            style="
+              font-size: 1.6rem;
+              background: linear-gradient(135deg, #ec4899, #f43f5e);
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+              font-weight: 800;
+            "
+          >
+            💝 Love Coupon 💝
+          </h3>
+          <p style="font-size: 1rem; font-weight: 600; margin: 0.5rem 0">
+            <strong>🎁 Good for:</strong> One amazing date of your choice!
+          </p>
+          <p style="font-size: 1rem; font-weight: 600; margin: 0.5rem 0">
+            <strong>⏰ Valid:</strong> Forever ∞
+          </p>
+          <p style="font-size: 1rem; font-weight: 600; margin: 0.5rem 0">
+            <strong>💕 Redeemable by:</strong> My Valentine
+          </p>
+          <button
+            class="download-btn"
+            onclick="downloadCoupon()"
+            style="
+              background: linear-gradient(135deg, #ec4899, #f43f5e);
+              font-size: 1rem;
+              padding: 0.8rem 1.8rem;
+              font-weight: 700;
+              margin-top: 1rem;
+            "
+          >
+            📥 Download Coupon
+          </button>
+        </div>
+
+        <button
+          class="modal-btn"
+          onclick="closeModal('modalSecretSurprise')"
+          style="
+            background: linear-gradient(135deg, #a855f7, #8b5cf6);
+            font-size: 1rem;
+            padding: 0.9rem 1.8rem;
+            margin-top: 1.5rem;
+          "
+        >
+          Close 💕
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Content (appears after YES) -->
+    <div class="main-content" id="mainContent">
+      <!-- Wavy Separator -->
+      <svg
+        class="wave-separator"
+        viewBox="0 0 1200 60"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,30 Q300,0 600,30 T1200,30 L1200,60 L0,60 Z"
+          fill="rgba(236, 72, 153, 0.1)"
+        />
+      </svg>
+
+      <!-- Section A: Our Date Ideas -->
+      <section class="section" id="dateIdeas">
+        <h2 class="section-title">Date Ideas I Can't Wait For</h2>
+        <p
+          style="
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+          "
+        >
+          Every moment with you is an adventure waiting to happen
+        </p>
+        <div class="card-grid" id="dateGrid">
+          <!-- Date cards will be generated by JavaScript -->
+        </div>
+      </section>
+
+      <svg
+        class="wave-separator"
+        viewBox="0 0 1200 60"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,30 Q300,60 600,30 T1200,30 L1200,0 L0,0 Z"
+          fill="rgba(168, 85, 247, 0.1)"
+        />
+      </svg>
+
+      <!-- Section B: A Secret Note -->
+      <section class="section" id="secretNote">
+        <h2 class="section-title">A Secret Note</h2>
+        <p
+          style="
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+          "
+        >
+          Click the lock to reveal my heart 🔐💕
+        </p>
+        <div class="secret-note">
+          <div
+            class="lock-icon"
+            id="lockIcon"
+            onclick="revealSecret()"
+            style="font-size: 4rem; cursor: pointer; transition: all 0.3s ease"
+          >
+            🔒
+          </div>
+          <div class="secret-content" id="secretContent">
+            <h3
+              style="
+                background: linear-gradient(135deg, #ec4899, #f43f5e);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                margin-bottom: 1rem;
+                font-size: 1.8rem;
+                font-weight: 800;
+              "
+            >
+              My Dearest Valentine,
+            </h3>
+            <p
+              style="
+                color: var(--text-dark);
+                line-height: 1.9;
+                text-align: left;
+                font-size: 1.1rem;
+              "
+            >
+              <!-- TODO: Replace this with your personal heartfelt message -->
+              From the moment I met you, I knew you were special. Your smile
+              lights up my darkest days, and your laughter is my favorite sound.
+              Every moment with you feels like a dream I never want to wake up
+              from. Thank you for being you, for loving me, and for making every
+              single day an adventure. I can't wait to create a million more
+              memories with you. You are my favorite person in the entire
+              universe, and I'm so grateful you're mine. I wish you all the
+              happiness in the world. Thank you for being you and chosing me
+              forever. ❤️✨
+            </p>
+            <p
+              style="
+                text-align: right;
+                background: linear-gradient(135deg, #a855f7, #ec4899);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                font-weight: 700;
+                margin-top: 1.5rem;
+                font-size: 1.15rem;
+              "
+            >
+              Forever yours, Priyyy 💗
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <svg
+        class="wave-separator"
+        viewBox="0 0 1200 60"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,30 Q300,0 600,30 T1200,30 L1200,60 L0,60 Z"
+          fill="rgba(236, 72, 153, 0.1)"
+        />
+      </svg>
+
+      <!-- Section C: Favorite Moments / Memories -->
+      <section class="section" id="memories">
+        <h2 class="section-title">Favorite Moments</h2>
+        <div class="carousel">
+          <div class="carousel-track" id="carouselTrack">
+            <!-- Slides will be generated by JavaScript -->
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" onclick="prevSlide()">← Previous</button>
+          <button class="carousel-btn" onclick="nextSlide()">Next →</button>
+        </div>
+        <!-- TODO: Add your photos in the JavaScript section below (memoryData array) -->
+      </section>
+
+      <svg
+        class="wave-separator"
+        viewBox="0 0 1200 60"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,30 Q300,60 600,30 T1200,30 L1200,0 L0,0 Z"
+          fill="rgba(168, 85, 247, 0.1)"
+        />
+      </svg>
+
+      <!-- Section D: Gift Option -->
+      <section class="section" id="gift">
+        <h2 class="section-title">A Special Gift</h2>
+        <div style="text-align: center">
+          <button
+            class="btn btn-yes"
+            onclick="openModal('modalGift')"
+            style="font-size: 1.25rem"
+          >
+            Open your gift 🎁
+          </button>
+        </div>
+      </section>
+
+      <svg
+        class="wave-separator"
+        viewBox="0 0 1200 60"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,30 Q300,0 600,30 T1200,30 L1200,60 L0,60 Z"
+          fill="rgba(236, 72, 153, 0.1)"
+        />
+      </svg>
+
+      <!-- Section E: Our Soundtrack -->
+      <section class="section" id="soundtrack">
+        <h2 class="section-title">Our Soundtrack</h2>
+        <div class="music-player">
+          <!-- Spotify Style Header -->
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 1.5rem;
+              margin-bottom: 2rem;
+              padding: 1.5rem;
+              background: linear-gradient(
+                135deg,
+                rgba(30, 215, 96, 0.1),
+                rgba(29, 185, 84, 0.1)
+              );
+              border-radius: 20px;
+              border: 2px solid rgba(29, 185, 84, 0.3);
+            "
+          >
+            <!-- Spotify Logo SVG -->
+            <svg
+              width="60"
+              height="60"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle cx="12" cy="12" r="12" fill="#1DB954" />
+              <path
+                d="M17.9 10.9C14.7 9 9.5 8.8 6.3 9.7C5.8 9.8 5.3 9.5 5.2 9C5.1 8.5 5.4 8 5.9 7.9C9.5 6.9 15.2 7.1 18.8 9.3C19.3 9.6 19.4 10.2 19.1 10.6C18.8 11.1 18.3 11.2 17.9 10.9ZM17.8 13.7C17.5 14.1 17.1 14.2 16.7 13.9C14.1 12.3 10.1 11.9 6.8 12.9C6.3 13 5.9 12.7 5.8 12.3C5.7 11.8 6 11.4 6.4 11.3C10.2 10.2 14.6 10.6 17.6 12.5C18 12.7 18.1 13.3 17.8 13.7ZM16.6 16.4C16.4 16.7 16.1 16.8 15.8 16.6C13.6 15.2 10.8 14.9 6.9 15.8C6.6 15.9 6.3 15.7 6.2 15.4C6.1 15.1 6.3 14.8 6.6 14.7C10.8 13.8 13.9 14.1 16.4 15.7C16.7 15.9 16.8 16.2 16.6 16.4Z"
+                fill="white"
+              />
+            </svg>
+            <div>
+              <h3
+                style="
+                  color: #1db954;
+                  font-size: 1.5rem;
+                  margin-bottom: 0.5rem;
+                  font-weight: 700;
+                "
+              >
+                Our Special Playlist
+              </h3>
+              <p style="color: var(--text-light); font-size: 0.95rem">
+                Songs that remind me of us 💕
+              </p>
+            </div>
+          </div>
+
+          <div id="playlist" class="spotify-playlist">
+            <!-- Spotify embeds will be generated by JavaScript -->
+          </div>
+
+          <!-- Your Valentine Special Playlist -->
+          <a
+            href="https://open.spotify.com/playlist/0lHaXuEk6PX8EISC8CDzcM?si=cmgEGkZzR_OsKD-zoOnwQg"
+            target="_blank"
+            style="
+              display: inline-flex;
+              align-items: center;
+              gap: 0.5rem;
+              margin-top: 2rem;
+              padding: 1rem 2rem;
+              background: #1db954;
+              color: white;
+              text-decoration: none;
+              border-radius: 50px;
+              font-weight: 700;
+              transition: all 0.3s ease;
+              box-shadow: 0 4px 15px rgba(29, 185, 84, 0.3);
+            "
+            onmouseover="
+              this.style.transform = 'scale(1.05)';
+              this.style.boxShadow = '0 6px 20px rgba(29, 185, 84, 0.5)';
+            "
+            onmouseout="
+              this.style.transform = 'scale(1)';
+              this.style.boxShadow = '0 4px 15px rgba(29, 185, 84, 0.3)';
+            "
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle cx="12" cy="12" r="12" fill="white" />
+              <path
+                d="M17.9 10.9C14.7 9 9.5 8.8 6.3 9.7C5.8 9.8 5.3 9.5 5.2 9C5.1 8.5 5.4 8 5.9 7.9C9.5 6.9 15.2 7.1 18.8 9.3C19.3 9.6 19.4 10.2 19.1 10.6C18.8 11.1 18.3 11.2 17.9 10.9ZM17.8 13.7C17.5 14.1 17.1 14.2 16.7 13.9C14.1 12.3 10.1 11.9 6.8 12.9C6.3 13 5.9 12.7 5.8 12.3C5.7 11.8 6 11.4 6.4 11.3C10.2 10.2 14.6 10.6 17.6 12.5C18 12.7 18.1 13.3 17.8 13.7ZM16.6 16.4C16.4 16.7 16.1 16.8 15.8 16.6C13.6 15.2 10.8 14.9 6.9 15.8C6.6 15.9 6.3 15.7 6.2 15.4C6.1 15.1 6.3 14.8 6.6 14.7C10.8 13.8 13.9 14.1 16.4 15.7C16.7 15.9 16.8 16.2 16.6 16.4Z"
+                fill="#1DB954"
+              />
+            </svg>
+            Open Full Playlist in Spotify
+          </a>
+        </div>
+      </section>
+
+      <svg
+        class="wave-separator"
+        viewBox="0 0 1200 60"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,30 Q300,60 600,30 T1200,30 L1200,0 L0,0 Z"
+          fill="rgba(168, 85, 247, 0.1)"
+        />
+      </svg>
+
+      <!-- Section F: Things I Love About You -->
+      <section class="section" id="reasons">
+        <h2 class="section-title">Things I Love About You</h2>
+        <div class="reasons-container" id="reasonsContainer">
+          <!-- Reason chips will be generated by JavaScript -->
+        </div>
+        <button class="shuffle-btn" onclick="shuffleReasons()">
+          🔀 Shuffle
+        </button>
+      </section>
+
+      <!-- Final Message -->
+      <section class="section" style="text-align: center; padding: 4rem 0">
+        <h2 style="font-size: 3rem; margin-bottom: 1rem">
+          Let's make memories on purpose 💕
+        </h2>
+        <p
+          style="
+            font-size: 1.25rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+          "
+        >
+          Thank you for being my Valentine ❤️<br />
+          You are so amazing and great person! 😘<br />
+          You've made me the happiest person alive. 😍<br />
+          I love you so so so much bansiii 💖✨
+        </p>
+      </section>
+    </div>
+
+    <!-- Secret Surprise Button (Fixed Bottom) -->
+    <button
+      class="secret-surprise-btn"
+      id="secretSurpriseBtn"
+      onclick="activateSecretSurprise()"
+    >
+      Secret Surprise ✨
+    </button>
+    <script src="script.js"></script>
+  </body>
+</html>
